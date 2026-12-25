@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +13,9 @@
 <nav class="navbar navbar-expand-lg">
   <div class="container">
     <a class="navbar-brand logo" href="index.html">SOLUTIONS<span>.</span></a>
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav ms-auto gap-lg-3">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
@@ -25,21 +27,71 @@
 </nav>
 
 <main class="container page-wrap">
+
+  <!-- CUSTOMER LOGIN -->
   <section id="loginSection" class="login-card mx-auto">
     <p class="eyebrow">WELCOME BACK</p>
     <h2 class="section-title">Customer Login</h2>
     <p class="muted">Sign in to book and manage your services.</p>
+
     <form id="customerLogin">
       <label class="form-label mt-3">Username</label>
       <input id="custUser" class="form-control" required placeholder="Enter username">
+
       <label class="form-label mt-3">Password</label>
       <input id="custPass" class="form-control" type="password" required placeholder="Enter password">
+
       <button class="btn btn-green w-100 mt-4">Login</button>
       <p id="loginError" class="error-text mt-3"></p>
     </form>
+
+    <p class="muted mt-3 text-center">
+      New here?
+      <a href="#signup" onclick="showSignup()">Create an account</a>
+    </p>
     <a href="index.html" class="back-link">← Back to Home</a>
   </section>
 
+  <!-- CUSTOMER SIGNUP -->
+  <section id="signupSection" class="login-card mx-auto" hidden>
+    <p class="eyebrow">JOIN SOLUTIONS</p>
+    <h2 class="section-title">Customer Sign Up</h2>
+    <p class="muted">Create an account to find and book professionals.</p>
+
+    <form id="customerSignup">
+      <label class="form-label mt-3">Full Name</label>
+      <input id="signupName" class="form-control" required placeholder="Enter your full name">
+
+      <label class="form-label mt-3">Mobile Number</label>
+      <input id="signupMobile" class="form-control" type="tel"
+             pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number">
+
+      <label class="form-label mt-3">Email Address</label>
+      <input id="signupEmail" class="form-control" type="email" required placeholder="Enter email">
+
+      <label class="form-label mt-3">Username</label>
+      <input id="signupUsername" class="form-control" required placeholder="Create username">
+
+      <label class="form-label mt-3">Password</label>
+      <input id="signupPassword" class="form-control" type="password"
+             minlength="6" required placeholder="Create password">
+
+      <label class="form-label mt-3">Confirm Password</label>
+      <input id="signupConfirm" class="form-control" type="password"
+             minlength="6" required placeholder="Re-enter password">
+
+      <button class="btn btn-green w-100 mt-4">Create Account</button>
+      <p id="signupMessage" class="mt-3"></p>
+    </form>
+
+    <p class="muted mt-3 text-center">
+      Already have an account?
+      <a href="#" onclick="showLogin(); return false;">Login</a>
+    </p>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </section>
+
+  <!-- CUSTOMER DASHBOARD -->
   <section id="dashboard" hidden>
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
       <div>
@@ -54,30 +106,38 @@
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div>
           <h4>Find your professional</h4>
-          <p class="muted mb-0">Browse all workers and note the Worker ID.</p>
+          <p class="muted mb-0">Enter the Worker ID from the workers page.</p>
         </div>
-        <a href="workers.html" class="btn btn-outline-green">Browse 50 Workers</a>
+        <a href="workers.html" class="btn btn-outline-green">Browse Workers</a>
       </div>
 
       <form id="bookingForm" class="mt-4">
         <div class="row g-3">
           <div class="col-md-6">
             <label class="form-label">Worker ID</label>
-            <input type="number" id="workerId" class="form-control" min="1" max="50" required placeholder="Example: 1">
+            <input type="number" id="workerId" class="form-control"
+                   min="1" required placeholder="Example: 1 or 51">
+            <small id="workerDetails" class="muted"></small>
           </div>
+
           <div class="col-md-6">
             <label class="form-label">Your location</label>
-            <input type="text" id="bookingLocation" class="form-control" required placeholder="Enter your area">
+            <input type="text" id="bookingLocation" class="form-control"
+                   required placeholder="Enter your area">
           </div>
+
           <div class="col-md-6">
             <label class="form-label">Preferred date</label>
             <input type="date" id="bookingDate" class="form-control" required>
           </div>
+
           <div class="col-md-6">
             <label class="form-label">Service description</label>
-            <input type="text" id="description" class="form-control" placeholder="Describe the work you need">
+            <input type="text" id="description" class="form-control"
+                   placeholder="Describe the work you need">
           </div>
         </div>
+
         <button class="btn btn-green mt-4">Submit Booking Request</button>
         <p id="bookingMessage" class="mt-3"></p>
       </form>
@@ -91,14 +151,20 @@
 </main>
 
 <script>
+/* BUILT-IN CUSTOMER ACCOUNTS */
 const customers = [
-  {username:"customer1",password:"Cust@123",name:"Customer 1"},
-  {username:"customer2",password:"Cust@123",name:"Customer 2"},
-  {username:"customer3",password:"Cust@123",name:"Customer 3"},
-  {username:"customer4",password:"Cust@123",name:"Customer 4"},
-  {username:"customer5",password:"Cust@123",name:"Customer 5"}
+  {username:"customer1", password:"Cust@123", name:"Customer 1"},
+  {username:"customer2", password:"Cust@123", name:"Customer 2"},
+  {username:"customer3", password:"Cust@123", name:"Customer 3"},
+  {username:"customer4", password:"Cust@123", name:"Customer 4"},
+  {username:"customer5", password:"Cust@123", name:"Customer 5"}
 ];
 
+const CUSTOMER_KEY = "solutionsCustomers";
+const EMPLOYEE_KEY = "solutionsEmployees";
+const BOOKING_KEY = "solutionsBookings";
+
+/* EXISTING 50 WORKERS */
 const workerNames = [
   ["Aarav Sharma","Electrician"],
   ["Meera Reddy","Plumber"],
@@ -154,78 +220,237 @@ const workerNames = [
 
 let currentCustomer = null;
 
+/* LOCAL STORAGE HELPERS */
+function getRegisteredCustomers() {
+  return JSON.parse(localStorage.getItem(CUSTOMER_KEY) || "[]");
+}
+
+function saveRegisteredCustomers(data) {
+  localStorage.setItem(CUSTOMER_KEY, JSON.stringify(data));
+}
+
+function getRegisteredEmployees() {
+  return JSON.parse(localStorage.getItem(EMPLOYEE_KEY) || "[]");
+}
+
+function getBookings() {
+  return JSON.parse(localStorage.getItem(BOOKING_KEY) || "[]");
+}
+
+function saveBookings(bookings) {
+  localStorage.setItem(BOOKING_KEY, JSON.stringify(bookings));
+}
+
+/* FIND WORKER BY ID */
+function getWorkerById(id) {
+  if (id >= 1 && id <= 50) {
+    const worker = workerNames[id - 1];
+
+    if (worker) {
+      return {
+        id: id,
+        name: worker[0],
+        profession: worker[1]
+      };
+    }
+  }
+
+  const employees = getRegisteredEmployees();
+  const employee = employees.find(emp => Number(emp.workerId) === Number(id));
+
+  if (employee) {
+    return {
+      id: Number(employee.workerId),
+      name: employee.name,
+      profession: employee.profession
+    };
+  }
+
+  return null;
+}
+
+/* LOGIN */
 document.getElementById("customerLogin").addEventListener("submit", function(e) {
   e.preventDefault();
+
   const username = document.getElementById("custUser").value.trim().toLowerCase();
   const password = document.getElementById("custPass").value;
-  const found = customers.find(c => c.username === username && c.password === password);
+
+  const allCustomers = [...customers, ...getRegisteredCustomers()];
+  const found = allCustomers.find(c =>
+    c.username.toLowerCase() === username && c.password === password
+  );
 
   if (!found) {
-    document.getElementById("loginError").textContent = "Incorrect username or password.";
+    document.getElementById("loginError").textContent =
+      "Incorrect username or password.";
     return;
   }
 
   currentCustomer = found;
+
   document.getElementById("loginSection").hidden = true;
+  document.getElementById("signupSection").hidden = true;
   document.getElementById("dashboard").hidden = false;
   document.getElementById("customerName").textContent = found.name;
 
   const selectedWorker = new URLSearchParams(location.search).get("worker");
-  if (selectedWorker) document.getElementById("workerId").value = selectedWorker;
+
+  if (selectedWorker) {
+    document.getElementById("workerId").value = selectedWorker;
+    showWorkerDetails();
+  }
 
   renderHistory();
 });
 
-function getBookings() {
-  return JSON.parse(localStorage.getItem("solutionsBookings") || "[]");
+/* SIGN UP */
+document.getElementById("customerSignup").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("signupName").value.trim();
+  const mobile = document.getElementById("signupMobile").value.trim();
+  const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+  const username = document.getElementById("signupUsername").value.trim().toLowerCase();
+  const password = document.getElementById("signupPassword").value;
+  const confirm = document.getElementById("signupConfirm").value;
+
+  const message = document.getElementById("signupMessage");
+  const registered = getRegisteredCustomers();
+  const allCustomers = [...customers, ...registered];
+
+  if (password !== confirm) {
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  if (allCustomers.some(c => c.username.toLowerCase() === username)) {
+    message.textContent = "This username is already taken.";
+    return;
+  }
+
+  if (registered.some(c => c.email === email)) {
+    message.textContent = "This email is already registered.";
+    return;
+  }
+
+  if (registered.some(c => c.mobile === mobile)) {
+    message.textContent = "This mobile number is already registered.";
+    return;
+  }
+
+  const newCustomer = {
+    name,
+    mobile,
+    email,
+    username,
+    password
+  };
+
+  registered.push(newCustomer);
+  saveRegisteredCustomers(registered);
+
+  message.textContent = "Account created successfully! You can now log in.";
+
+  document.getElementById("customerSignup").reset();
+
+  setTimeout(() => {
+    showLogin();
+    document.getElementById("custUser").value = username;
+  }, 1200);
+});
+
+/* SWITCH BETWEEN LOGIN AND SIGNUP */
+function showSignup() {
+  document.getElementById("loginSection").hidden = true;
+  document.getElementById("signupSection").hidden = false;
+  document.getElementById("dashboard").hidden = true;
 }
 
-function saveBookings(bookings) {
-  localStorage.setItem("solutionsBookings", JSON.stringify(bookings));
+function showLogin() {
+  document.getElementById("signupSection").hidden = true;
+  document.getElementById("loginSection").hidden = false;
+  document.getElementById("dashboard").hidden = true;
 }
 
+/* WORKER DETAILS PREVIEW */
+document.getElementById("workerId").addEventListener("input", showWorkerDetails);
+
+function showWorkerDetails() {
+  const id = Number(document.getElementById("workerId").value);
+  const details = document.getElementById("workerDetails");
+
+  if (!id) {
+    details.textContent = "";
+    return;
+  }
+
+  const worker = getWorkerById(id);
+
+  details.textContent = worker
+    ? `Selected: ${worker.name} — ${worker.profession}`
+    : "Worker ID not found. Please check the Workers page.";
+}
+
+/* BOOKING */
 document.getElementById("bookingForm").addEventListener("submit", function(e) {
   e.preventDefault();
 
+  if (!currentCustomer) return;
+
   const id = Number(document.getElementById("workerId").value);
-  const worker = workerNames[id - 1];
+  const worker = getWorkerById(id);
+  const message = document.getElementById("bookingMessage");
 
   if (!worker) {
-    document.getElementById("bookingMessage").textContent = "Please enter a valid Worker ID between 1 and 50.";
+    message.textContent = "Please enter a valid Worker ID from the Workers page.";
     return;
   }
 
   const date = document.getElementById("bookingDate").value;
-  if (date < new Date().toISOString().slice(0,10)) {
-    document.getElementById("bookingMessage").textContent = "Please select today or a future date.";
+  const today = new Date();
+  const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().slice(0, 10);
+
+  if (date < localToday) {
+    message.textContent = "Please select today or a future date.";
     return;
   }
 
-  const bookings = getBookings();
   const booking = {
     id: Date.now(),
     customer: currentCustomer.name,
     customerUsername: currentCustomer.username,
-    workerId: id,
-    workerName: worker[0],
-    profession: worker[1],
+    workerId: worker.id,
+    workerName: worker.name,
+    profession: worker.profession,
     location: document.getElementById("bookingLocation").value.trim(),
     date: date,
     description: document.getElementById("description").value.trim(),
     status: "Pending"
   };
 
+  const bookings = getBookings();
   bookings.push(booking);
   saveBookings(bookings);
 
-  document.getElementById("bookingMessage").textContent =
-    "Your booking request has been submitted successfully!";
+  message.textContent = "Your booking request has been submitted successfully!";
+
   document.getElementById("bookingForm").reset();
+  document.getElementById("workerDetails").textContent = "";
+
   renderHistory();
 });
 
+/* BOOKING HISTORY */
 function renderHistory() {
-  const bookings = getBookings().filter(b => b.customerUsername === currentCustomer.username);
+  if (!currentCustomer) return;
+
+  const bookings = getBookings().filter(
+    b => b.customerUsername === currentCustomer.username
+  );
+
   const history = document.getElementById("bookingHistory");
 
   if (!bookings.length) {
@@ -237,22 +462,32 @@ function renderHistory() {
     <div class="request-card">
       <div class="d-flex justify-content-between flex-wrap gap-2">
         <div>
-          <h5>${escapeHTML(b.workerName)} — Booking #${b.id}</h5>
-          <p class="mb-1">${escapeHTML(b.profession)} · Worker ID: ${b.workerId}</p>
+          <h5>${escapeHTML(b.workerName)} — Booking #${escapeHTML(b.id)}</h5>
+          <p class="mb-1">${escapeHTML(b.profession)} · Worker ID: ${escapeHTML(b.workerId)}</p>
           <p class="mb-1">Location: ${escapeHTML(b.location)}</p>
           <p class="mb-1">Date: ${escapeHTML(b.date)}</p>
           <p class="mb-1">Work: ${escapeHTML(b.description || "Not specified")}</p>
         </div>
         <span class="status">${escapeHTML(b.status)}</span>
       </div>
-      ${b.status === "Pending" ? `<button class="btn btn-danger btn-sm mt-3" onclick="cancelBooking('${b.id}')">Cancel Booking</button>` : ""}
+
+      ${b.status === "Pending"
+        ? `<button class="btn btn-danger btn-sm mt-3"
+             onclick="cancelBooking('${b.id}')">Cancel Booking</button>`
+        : ""}
     </div>
   `).join("");
 }
 
+/* CANCEL BOOKING */
 function cancelBooking(id) {
   const bookings = getBookings();
-  const booking = bookings.find(b => String(b.id) === String(id));
+
+  const booking = bookings.find(
+    b => String(b.id) === String(id) &&
+         b.customerUsername === currentCustomer.username
+  );
+
   if (booking && booking.status === "Pending") {
     booking.status = "Cancelled";
     saveBookings(bookings);
@@ -260,20 +495,43 @@ function cancelBooking(id) {
   }
 }
 
+/* SECURITY HELPER FOR DISPLAY */
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
 }
 
+/* LOGOUT */
 function logout() {
   currentCustomer = null;
+
   document.getElementById("dashboard").hidden = true;
   document.getElementById("loginSection").hidden = false;
   document.getElementById("customerLogin").reset();
+  document.getElementById("loginError").textContent = "";
 }
+
+/* HOMEPAGE SIGNUP LINK SUPPORT */
+if (location.hash === "#signup") {
+  showSignup();
+}
+
+/* SET MINIMUM BOOKING DATE */
+const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().slice(0, 10);
+
+document.getElementById("bookingDate").min = localToday;
+
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+```
