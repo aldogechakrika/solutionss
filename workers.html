@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOLUTIONS | Find Professionals</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand logo" href="index.html">SOLUTIONS<span>.</span></a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="customer.html">Customer Portal</a></li>
+        <li class="nav-item"><a class="nav-link" href="employee.html">Employee Portal</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="workers-hero">
+  <div class="container text-center">
+    <p class="eyebrow">OUR PROFESSIONAL NETWORK</p>
+    <h1>Find the right person<br><span>for every task.</span></h1>
+    <p class="muted">Explore professionals and find help for your everyday needs.</p>
+  </div>
+</header>
+
+<main class="container py-5">
+  <div class="content-card mb-4">
+    <div class="row g-3">
+      <div class="col-lg-5">
+        <label class="form-label">Search by name</label>
+        <input type="text" id="searchName" class="form-control" placeholder="Enter worker name">
+      </div>
+      <div class="col-lg-3">
+        <label class="form-label">Profession</label>
+        <select id="profession" class="form-select">
+          <option value="">All Professions</option>
+        </select>
+      </div>
+      <div class="col-lg-4">
+        <label class="form-label">Location</label>
+        <input type="text" id="searchLocation" class="form-control" placeholder="Enter area">
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h3 class="section-title mb-0">Available Professionals</h3>
+    <span id="workerCount" class="muted"></span>
+  </div>
+
+  <div class="row g-4" id="workerGrid"></div>
+  <div id="noWorkers" class="text-center py-5" hidden>
+    <h4>No workers found</h4>
+    <p class="muted">Try another search.</p>
+  </div>
+</main>
+
+<footer class="footer text-center">
+  <div class="container">
+    <a class="logo" href="index.html">SOLUTIONS<span>.</span></a>
+    <p>Connecting people with the right professionals.</p>
+    <small>© 2026 SOLUTIONS. All rights reserved.</small>
+  </div>
+</footer>
+
+<script>
+const workers = [
+  ["Aarav Sharma","Electrician","Uppal",5,500],
+  ["Meera Reddy","Plumber","Hitech City",4,400],
+  ["Rahul Kumar","Carpenter","Madhapur",6,600],
+  ["Sana Khan","Painter","Kukatpally",3,350],
+  ["Vikram Rao","Technician","Secunderabad",7,700],
+  ["Arjun Patel","Electrician","Ameerpet",4,450],
+  ["Priya Das","Cleaner","Gachibowli",2,300],
+  ["Kiran Reddy","Plumber","LB Nagar",5,450],
+  ["Rohit Verma","Carpenter","Kondapur",8,750],
+  ["Ananya Rao","Painter","Miyapur",3,400],
+  ["Suresh Kumar","AC Technician","Uppal",6,650],
+  ["Neha Sharma","Gardener","Madhapur",2,300],
+  ["Manoj Das","Mason","Ameerpet",7,600],
+  ["Divya Reddy","Cleaner","Kukatpally",3,350],
+  ["Ajay Singh","Electrician","Gachibowli",5,550],
+  ["Pooja Patel","Plumber","Secunderabad",4,450],
+  ["Ramesh Rao","Carpenter","Uppal",9,800],
+  ["Sneha Kumar","Painter","LB Nagar",3,400],
+  ["Nikhil Verma","Technician","Miyapur",6,650],
+  ["Lakshmi Das","Gardener","Kondapur",4,350],
+  ["Harish Reddy","Electrician","Hitech City",8,700],
+  ["Swathi Rao","Cleaner","Ameerpet",2,300],
+  ["Karthik Kumar","Mason","Uppal",5,550],
+  ["Aisha Khan","Plumber","Gachibowli",4,450],
+  ["Varun Sharma","AC Technician","Kukatpally",7,750],
+  ["Deepa Patel","Carpenter","LB Nagar",3,400],
+  ["Sandeep Rao","Painter","Madhapur",6,600],
+  ["Nandini Das","Gardener","Secunderabad",2,300],
+  ["Mahesh Kumar","Electrician","Miyapur",5,500],
+  ["Riya Verma","Cleaner","Kondapur",3,350],
+  ["Praveen Reddy","Plumber","Uppal",9,800],
+  ["Tanya Sharma","Technician","Hitech City",4,550],
+  ["Gopal Singh","Mason","Ameerpet",7,650],
+  ["Keerthi Rao","Painter","Gachibowli",3,400],
+  ["Ravi Patel","Carpenter","Madhapur",6,650],
+  ["Sowmya Kumar","Cleaner","LB Nagar",2,300],
+  ["Imran Khan","AC Technician","Secunderabad",8,800],
+  ["Bhavana Das","Gardener","Kukatpally",4,350],
+  ["Tarun Verma","Electrician","Miyapur",5,500],
+  ["Mounika Reddy","Plumber","Kondapur",3,400],
+  ["Srinivas Rao","Mason","Uppal",10,900],
+  ["Farah Khan","Painter","Ameerpet",4,450],
+  ["Abhishek Sharma","Carpenter","Gachibowli",7,700],
+  ["Lavanya Patel","Cleaner","Hitech City",3,350],
+  ["Chandu Kumar","Technician","Madhapur",6,650],
+  ["Anil Reddy","Electrician","LB Nagar",8,750],
+  ["Nisha Rao","Gardener","Secunderabad",2,300],
+  ["Surya Das","Plumber","Kukatpally",5,500],
+  ["Teja Verma","AC Technician","Miyapur",4,600],
+  ["Akhila Sharma","Carpenter","Kondapur",6,650]
+].map((w,i) => ({
+  id:i+1, name:w[0], profession:w[1], location:w[2],
+  experience:w[3], charge:w[4]
+}));
+
+const professionSelect = document.getElementById("profession");
+[...new Set(workers.map(w => w.profession))].sort().forEach(p => {
+  professionSelect.add(new Option(p,p));
+});
+
+function safe(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function renderWorkers() {
+  const name = document.getElementById("searchName").value.toLowerCase();
+  const profession = professionSelect.value;
+  const location = document.getElementById("searchLocation").value.toLowerCase();
+
+  const filtered = workers.filter(w =>
+    w.name.toLowerCase().includes(name) &&
+    (!profession || w.profession === profession) &&
+    w.location.toLowerCase().includes(location)
+  );
+
+  document.getElementById("workerCount").textContent =
+    filtered.length + " professionals found";
+
+  document.getElementById("noWorkers").hidden = filtered.length !== 0;
+
+  document.getElementById("workerGrid").innerHTML = filtered.map(w => `
+    <div class="col-md-6 col-lg-4">
+      <div class="worker-card">
+        <div class="worker-avatar">${safe(w.name.charAt(0))}</div>
+        <div class="worker-info">
+          <span class="worker-id">WORKER #${w.id}</span>
+          <h5>${safe(w.name)}</h5>
+          <span class="profession-badge">${safe(w.profession)}</span>
+          <p>📍 ${safe(w.location)}</p>
+          <p>Experience: ${w.experience} years</p>
+          <div class="worker-price">₹${w.charge} <small>/ estimated visit charge</small></div>
+          <a class="btn btn-green w-100 mt-3" href="customer.html?worker=${w.id}">Book Now</a>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("searchName").addEventListener("input",renderWorkers);
+document.getElementById("searchLocation").addEventListener("input",renderWorkers);
+professionSelect.addEventListener("change",renderWorkers);
+
+renderWorkers();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
